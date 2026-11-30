@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: customer-postgres
+    environment:
+      POSTGRES_DB: customer-db
+      POSTGRES_USER: omar
+      POSTGRES_PASSWORD: omar
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
